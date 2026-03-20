@@ -1,0 +1,79 @@
+{% extends 'livru/base.html' %}
+{% block title %} Lista Livru Sira {% endblock %}
+{% block content %}
+    <h1>Lista Livru Sira</h1>
+    <form method="GET" class="mb-3 d-flex" role="search">
+        <input type="text" name="query" class="form-control me-2" placeholder="Buka Livru..." value="{{query}}">
+        <button class="btn btn-outline-success" type="submit">Buka</button>
+    </form>
+    {% if livru_sira.count == 0 %}
+        <p class="text-danger">Livru ne'ebe ita boot buka la iha.</p>
+    {% endif %}
+    <div class="mb-3">
+        <span>Sorting Bazeia ba: </span>
+        <a href="?sort=tinan_publikasaun" class="btn btn-sm btn-outline-primary btn-sm">Tinan</a>
+        <a href="?sort=stock" class="btn btn-sm btn-outline-primary btn-sm">Stock</a>
+        <a href="?sort=titulu" class="btn btn-sm btn-outline-primary btn-sm">Titulu</a>
+    </div>
+
+
+    <table class="table table-striped table-bordered">
+
+        <thead class="table-dark text-center">
+        <tr>
+            <th>Titulu</th>
+            <th>Autor</th>
+            <th>Tinan Publikasaun</th>
+            <th>Stock</th>
+            <th>Asaun</th>
+        </tr>
+        </thead>
+
+        <tbody class="text-center">
+        {% for livru in page_obj %}
+        <tr>
+            <td>{{ livru.titulu }}</td>
+            <td>{{ livru.autor }}</td>
+            <td>{{ livru.tinan_publikasaun }}</td>
+            <td>{{ livru.stock }}</td>
+            <td>
+                <a href="{% url 'hadia_livru' livru.id %}" class="btn btn-warning">Hadia</a>
+                <a href="{% url 'hamos_livru' livru.id %}" class="btn btn-danger">Hamos</a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+        
+    </table>
+
+
+    <nav aria-label="Page navigation example">
+  <ul class="pagination justify-content-center">
+    {% if page_obj.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if sort %}&sort={{ sort }}{% endif %}{% if query %}&query={{ query }}{% endif %}">Prev</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Prev</span></li>
+    {% endif %}
+
+    {% for num in page_obj.paginator.page_range %}
+      {% if page_obj.number == num %}
+        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+      {% else %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ num }}{% if sort %}&sort={{ sort }}{% endif %}{% if query %}&query={{ query }}{% endif %}">{{ num }}</a>
+        </li>
+      {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if sort %}&sort={{ sort }}{% endif %}{% if query %}&query={{ query }}{% endif %}">Next</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Next</span></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endblock content %}    

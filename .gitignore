@@ -1,0 +1,22 @@
+# Django
+*.log
+*.pot
+*.pyc
+__pycache__/
+local_settings.py
+db.sqlite3
+media/
+staticfiles/
+
+# Virtual environment
+venv/
+env/
+Env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+
+# Environment variables
+.env
